@@ -27,7 +27,11 @@ services:
       - ollama
     environment:
       OLLAMA_BASE_URL: http://ollama:11434
-      OLLAMA_MODEL: qwen2.5:7b-instruct
+      # 3B-вариант — осознанный дефолт для демо: на CPU в Docker даёт
+      # ответ за 10–30 секунд, ревьюеру не приходится ждать минуты.
+      # В проде эта переменная переопределяется на более тяжёлую модель,
+      # размещённую на отдельном хосте (см. README).
+      OLLAMA_MODEL: qwen2.5:3b-instruct
       EMBEDDING_MODEL: intfloat/multilingual-e5-base
       API_HOST: 0.0.0.0
       API_PORT: "8000"
