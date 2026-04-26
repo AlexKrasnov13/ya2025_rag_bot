@@ -130,6 +130,7 @@ def _format_section(case: DemoCase, idx: int, elapsed: float, ans) -> str:
 
 def main() -> None:
     out_path = Path(settings.project_root) / "docs" / "demo_log.md"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     header = (
         "# Демо-серия: 10 запросов к RAG-боту\n\n"
         f"Модель: `{settings.ollama_model}`, эмбеддер: `{settings.embedding_model}`, "
