@@ -27,6 +27,7 @@ requests==2.32.3
 beautifulsoup4==4.12.3
 lxml==5.3.0
 tqdm==4.66.6
+python-slugify==8.0.4
 
 # Dev
 pytest==8.3.3

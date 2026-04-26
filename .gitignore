@@ -28,6 +28,9 @@ app/index/*.index
 app/index/*.pkl
 *.bin
 
+# Сырые скачанные страницы (knowledge_base/ — результат анонимизации, его коммитим)
+data/
+
 # OS
 .DS_Store
 Thumbs.db
