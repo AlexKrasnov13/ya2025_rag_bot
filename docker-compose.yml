@@ -1,0 +1,55 @@
+# Поднимает RAG-бота с Ollama. Бот общается с Ollama по внутренней сети
+# compose-а (по имени сервиса `ollama`), снаружи проброшен только 8000.
+#
+# При первом запуске будет долго: контейнер сам скачает qwen2.5:7b-instruct
+# (~4.7 GB) и multilingual-e5-base (~470 MB), затем соберёт FAISS-индекс
+# по knowledge_base/.
+#
+# Полезные команды:
+#   docker compose up --build         — поднять
+#   docker compose logs -f bot        — смотреть лог бота
+#   docker compose exec bot python -m app.cli   — REPL внутри контейнера
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  bot:
+    build: .
+    container_name: rag-bot
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      # 3B-вариант — осознанный дефолт для демо: на CPU в Docker даёт
+      # ответ за 10–30 секунд, ревьюеру не приходится ждать минуты.
+      # В проде эта переменная переопределяется на более тяжёлую модель,
+      # размещённую на отдельном хосте (см. README).
+      OLLAMA_MODEL: qwen2.5:3b-instruct
+      EMBEDDING_MODEL: intfloat/multilingual-e5-base
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+      GUARDS_ENABLED: "true"
+      TOP_K: "4"
+      CHUNK_SIZE: "800"
+      CHUNK_OVERLAP: "100"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Индекс кладём в volume, чтобы при пересборке образа он не пропал
+      # и бот не тратил две минуты на пересчёт эмбеддингов на старте.
+      - bot_index:/app/app/index
+      # HuggingFace кэш — чтобы multilingual-e5 не скачивать каждый запуск.
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  bot_index:
+  hf_cache:

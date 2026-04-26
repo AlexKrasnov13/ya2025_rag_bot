@@ -1,0 +1,27 @@
+.venv/
+venv/
+.git/
+.idea/
+.claude/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Артефакты, которые проще пересобрать в контейнере
+data/
+app/index/*.faiss
+app/index/*.pkl
+
+# Локальные .env и тяжёлые штуки, которые не нужны в образе
+.env
+.env.local
+screenshots/*.png
+docs/demo_log.md
+
+# OS
+.DS_Store
+Thumbs.db

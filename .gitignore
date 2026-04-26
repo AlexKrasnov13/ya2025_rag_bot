@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Env
+.env
+.env.local
+
+# Indexes / data artifacts (большие, генерируются скриптами)
+app/index/*.faiss
+app/index/*.index
+app/index/*.pkl
+*.bin
+
+# Сырые скачанные страницы (knowledge_base/ — результат анонимизации, его коммитим)
+data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
